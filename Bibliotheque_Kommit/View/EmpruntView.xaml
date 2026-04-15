@@ -1,0 +1,61 @@
+﻿<UserControl x:Class="Bibliotheque_Kommit.View.EmpruntView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Bibliotheque_Kommit.View"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800" Background="White">
+    <Grid Margin="20">
+        <StackPanel>
+            <TextBlock Text="📤 Gestion des Emprunts" FontSize="24" FontWeight="Bold" Margin="0,0,0,20" Foreground="#2C3E50"/>
+
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox Grid.Column="0" Padding="10" 
+                         Height="35" Background="#F5F5F5" BorderBrush="#DDD" BorderThickness="1"/>
+                <Button Grid.Column="1" Content="➕ Nouvel Emprunt" Margin="10,0,0,0" Padding="15,5" 
+                        Background="#27AE60" Foreground="White" Cursor="Hand"/>
+            </Grid>
+
+            <TextBlock Text="Emprunts en cours" FontSize="16" FontWeight="Bold" Margin="0,0,0,10" Foreground="#34495E"/>
+
+            <DataGrid Height="200" Background="White" GridLinesVisibility="All" 
+                      BorderBrush="#DDD" BorderThickness="1" Margin="0,0,0,20">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID Emprunt" Width="80" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Abonné" Width="150" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Livre" Width="200" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Date Emprunt" Width="120" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Date Limite" Width="120" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Statut" Width="100" IsReadOnly="True"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <TextBlock Text="Retours en attente" FontSize="16" FontWeight="Bold" Margin="0,0,0,10" Foreground="#34495E"/>
+
+            <DataGrid Height="200" Background="White" GridLinesVisibility="All" 
+                      BorderBrush="#DDD" BorderThickness="1">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID Retour" Width="80" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Abonné" Width="150" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Livre" Width="200" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Date Limite" Width="120" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Jours de Retard" Width="120" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Pénalité" Width="100" IsReadOnly="True"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <StackPanel Orientation="Horizontal" Margin="0,20,0,0" HorizontalAlignment="Right">
+                <Button Content="✏️ Modifier" Padding="15,8" Margin="0,0,10,0" 
+                        Background="#F39C12" Foreground="White" Cursor="Hand"/>
+                <Button Content="🗑️ Supprimer" Padding="15,8" Margin="0,0,10,0" 
+                        Background="#E74C3C" Foreground="White" Cursor="Hand"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>
